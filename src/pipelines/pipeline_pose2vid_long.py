@@ -516,7 +516,7 @@ class Pose2VideoPipeline(DiffusionPipeline):
                         ]
                     )
 
-                for context in global_context:
+                for context in tqdm(global_context, desc=f"Step {i+1}/{num_inference_steps} contexts", leave=False):
                     # 3.1 expand the latents if we are doing classifier free guidance
                     latent_model_input = (
                         torch.cat([latents[:, :, c] for c in context])

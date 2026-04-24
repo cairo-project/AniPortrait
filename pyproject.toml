@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aniportrait"
+version = "0.1.0"
+description = "AniPortrait: Audio-Driven Synthesis of Photorealistic Portrait Animation"
+requires-python = "==3.11"
+dependencies = [
+    "torch>=2.0.1",
+    "torchvision",
+    "diffusers==0.24.0",
+    "transformers>=4.30.2",
+    "omegaconf>=2.2",
+    "Pillow",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "einops",
+    "ffmpeg-python",
+    "mediapipe>=0.10",
+    "librosa>=0.9",
+    "av",
+    "scipy",
+    "tqdm",
+    "imageio",
+    "imageio-ffmpeg",
+]
+
+[project.scripts]
+generate-aniportrait = "generate_aniportrait:main"
+
+[tool.setuptools]
+py-modules = ["generate_aniportrait"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
